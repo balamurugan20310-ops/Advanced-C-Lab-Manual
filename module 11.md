@@ -12,10 +12,44 @@ Algorithm:
 5.	Call the max_of_four function with the input integers and store the result in the greater variable
  
 Program:
-//type your code here
+
+```c
+#include <stdio.h>
+
+int greatest(int a, int b, int c)
+{
+    if(a >= b && a >= c)
+        return a;
+    else if(b >= a && b >= c)
+        return b;
+    else
+        return c;
+}
+
+int main()
+{
+    int a, b, c, result;
+
+    printf("Enter three numbers: ");
+    scanf("%d %d %d", &a, &b, &c);
+
+    result = greatest(a, b, c);
+
+    printf("Greatest number = %d", result);
+
+    return 0;
+}
+```
 
 Output:
-//paste your output here
+
+
+
+
+<img width="738" height="87" alt="Screenshot 2026-12-04 200125" src="https://github.com/user-attachments/assets/e1bfcb00-abd3-42fb-b473-08067f51065e" />
+
+
+
 
 Result:
 Thus, the program  that create a function to find the greatest number is verified successfully.
@@ -36,10 +70,35 @@ Algorithm:
 7.	Call the calculate_the_max function with input values.
  
 Program:
-//type your code here
+```c
+#include <stdio.h>
 
+int main()
+{
+    int a, b;
+    int and_result, or_result, xor_result;
+
+    printf("Enter two numbers: ");
+    scanf("%d %d", &a, &b);
+
+    and_result = a & b;
+    or_result = a | b;
+    xor_result = a ^ b;
+
+    printf("AND = %d\n", and_result);
+    printf("OR = %d\n", or_result);
+    printf("XOR = %d\n", xor_result);
+
+    return 0;
+}
+```
 Output:
-//paste your output here
+
+
+<img width="552" height="140" alt="Screenshot 2026-12-04 200135" src="https://github.com/user-attachments/assets/28749572-6fec-44bb-8146-8dd5dc3143b9" />
+
+
+
 
 Result:
 Thus, the program to print the maximum values for the AND, OR and XOR comparisons
@@ -59,10 +118,36 @@ Algorithm:
 5.	Use a for loop to iterate over the queries.
  
 Program:
-//type your code here
+```c
+#include <stdio.h>
+
+int main()
+{
+    int a, b;
+    int and, or, xor;
+
+    printf("Enter two numbers: ");
+    scanf("%d %d", &a, &b);
+
+    and = a & b;
+    or = a | b;
+    xor = a ^ b;
+
+    printf("AND = %d\n", and);
+    printf("OR = %d\n", or);
+    printf("XOR = %d\n", xor);
+
+    return 0;
+}
+```
 
 Output:
-//paste your output here
+
+
+
+<img width="552" height="140" alt="Screenshot 2026-12-04 200135" src="https://github.com/user-attachments/assets/28749572-6fec-44bb-8146-8dd5dc3143b9" />
+
+
 
 
 Result:
@@ -86,10 +171,34 @@ Algorithm:
 
 
 Program:
-//type your code here
+```c
+#include <stdio.h>
+
+int main()
+{
+    int a[5], i, sum = 0;
+
+    printf("Enter 5 integers: ");
+
+    for(i = 0; i < 5; i++)
+    {
+        scanf("%d", &a[i]);
+        sum = sum + a[i];
+    }
+
+    printf("Sum of integers = %d", sum);
+
+    return 0;
+}
+```
 
 Output:
-//paste your output here
+
+
+
+
+<img width="768" height="87" alt="Screenshot 2026-12-04 200159" src="https://github.com/user-attachments/assets/818bc7a1-4a71-48db-b753-a6e6ddcc35eb" />
+
 
  
 
@@ -120,10 +229,35 @@ o	If a character is not a space, it may belong to a word. If it's the first non-
 
 
 Program:
-//type your code here
+```c
+#include <stdio.h>
+
+int main()
+{
+    char str[100];
+    int i, words = 1;
+
+    printf("Enter a sentence: ");
+    gets(str);
+
+    for(i = 0; str[i] != '\0'; i++)
+    {
+        if(str[i] == ' ')
+            words++;
+    }
+
+    printf("Number of words = %d", words);
+
+    return 0;
+}
+```
 
 Output:
-//paste your output here
+
+
+<img width="776" height="102" alt="Screenshot 2026-12-04 200207" src="https://github.com/user-attachments/assets/9f85ee7d-3939-4c95-8e75-474991ea09f8" />
+
+
 
 
 
