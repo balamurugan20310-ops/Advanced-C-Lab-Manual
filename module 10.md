@@ -10,11 +10,69 @@ Algorithm:
  
 Program:
 
-//type your code here
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node *next;
+};
+
+int main() {
+    struct Node *head = NULL, *newNode, *temp;
+    int n, i, key, found = 0;
+
+    printf("Enter number of nodes: ");
+    scanf("%d", &n);
+
+    // Create linked list
+    for(i = 0; i < n; i++) {
+        newNode = (struct Node*)malloc(sizeof(struct Node));
+
+        printf("Enter data: ");
+        scanf("%d", &newNode->data);
+
+        newNode->next = NULL;
+
+        if(head == NULL)
+            head = newNode;
+        else {
+            temp = head;
+            while(temp->next != NULL)
+                temp = temp->next;
+
+            temp->next = newNode;
+        }
+    }
+
+    // Search element
+    printf("Enter element to search: ");
+    scanf("%d", &key);
+
+    temp = head;
+
+    while(temp != NULL) {
+        if(temp->data == key) {
+            found = 1;
+            break;
+        }
+        temp = temp->next;
+    }
+
+    if(found)
+        printf("Element %d is found in the linked list.\n", key);
+    else
+        printf("Element %d is not found in the linked list.\n", key);
+
+    return 0;
+}
+```
+
 
 Output:
 
-//paste your output here
+<img width="552" height="307" alt="Screenshot 2026-12-04 191258" src="https://github.com/user-attachments/assets/5c2bf29d-e313-49a0-99bb-dc63a97c0abc" />
 
 
 
@@ -34,11 +92,64 @@ Algorithm:
  
 Program:
 
-//type your code here
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node *next;
+};
+
+int main() {
+    struct Node *head = NULL, *newNode, *temp;
+    int n, i;
+
+    printf("Enter number of nodes: ");
+    scanf("%d", &n);
+
+    // Create the linked list
+    for(i = 0; i < n; i++) {
+        newNode = (struct Node*)malloc(sizeof(struct Node));
+
+        printf("Enter data: ");
+        scanf("%d", &newNode->data);
+
+        newNode->next = NULL;
+
+        if(head == NULL) {
+            head = newNode;
+        }
+        else {
+            temp = head;
+
+            while(temp->next != NULL)
+                temp = temp->next;
+
+            temp->next = newNode;
+        }
+    }
+
+    // Display linked list
+    printf("Linked List: ");
+
+    temp = head;
+
+    while(temp != NULL) {
+        printf("%d -> ", temp->data);
+        temp = temp->next;
+    }
+
+    printf("NULL\n");
+
+    return 0;
+}
+
+```
 
 Output:
 
-//paste your output here
+<img width="502" height="227" alt="Screenshot 2026-12-04 191307" src="https://github.com/user-attachments/assets/24ae3654-8a8a-47df-a4dd-b32fe263cb40" />
 
  
 Result:
@@ -58,11 +169,73 @@ Algorithm:
  
 Program:
 
-//type your code here
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node *prev;
+    struct Node *next;
+};
+
+int main() {
+    struct Node *head = NULL, *newNode, *temp;
+    int n, i;
+
+    printf("Enter number of nodes: ");
+    scanf("%d", &n);
+
+    // Create doubly linked list
+    for(i = 0; i < n; i++) {
+        newNode = (struct Node*)malloc(sizeof(struct Node));
+
+        printf("Enter data: ");
+        scanf("%d", &newNode->data);
+
+        newNode->prev = NULL;
+        newNode->next = NULL;
+
+        if(head == NULL) {
+            head = newNode;
+        }
+        else {
+            temp = head;
+
+            while(temp->next != NULL)
+                temp = temp->next;
+
+            temp->next = newNode;
+            newNode->prev = temp;
+        }
+    }
+
+    // Traverse the list
+    printf("\nDoubly Linked List: ");
+
+    temp = head;
+
+    while(temp != NULL) {
+        printf("%d <-> ", temp->data);
+        temp = temp->next;
+    }
+
+    printf("NULL\n");
+
+    return 0;
+}
+```
 
 Output:
 
-//paste your output here
+
+
+
+
+<img width="647" height="256" alt="Screenshot 2026-12-04 191316" src="https://github.com/user-attachments/assets/dceee1a0-6cdf-4d64-a02c-4db61a198f7f" />
+
+
+
 
 
 Result:
@@ -83,11 +256,87 @@ Algorithm:
  
 Program:
 
-//type your code here
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node *prev;
+    struct Node *next;
+};
+
+int main() {
+    struct Node *head = NULL, *newNode, *temp;
+    int n, i;
+
+    printf("Enter number of nodes: ");
+    scanf("%d", &n);
+
+    // Create the doubly linked list
+    for(i = 0; i < n; i++) {
+        newNode = (struct Node*)malloc(sizeof(struct Node));
+
+        printf("Enter data: ");
+        scanf("%d", &newNode->data);
+
+        newNode->prev = NULL;
+        newNode->next = NULL;
+
+        if(head == NULL) {
+            head = newNode;
+        }
+        else {
+            temp = head;
+
+            while(temp->next != NULL)
+                temp = temp->next;
+
+            temp->next = newNode;
+            newNode->prev = temp;
+        }
+    }
+
+    // Insert a new element at the end
+    newNode = (struct Node*)malloc(sizeof(struct Node));
+
+    printf("Enter element to insert: ");
+    scanf("%d", &newNode->data);
+
+    newNode->next = NULL;
+
+    temp = head;
+
+    while(temp->next != NULL)
+        temp = temp->next;
+
+    temp->next = newNode;
+    newNode->prev = temp;
+
+    // Display the list
+    printf("\nDoubly Linked List: ");
+
+    temp = head;
+
+    while(temp != NULL) {
+        printf("%d <-> ", temp->data);
+        temp = temp->next;
+    }
+
+    printf("NULL\n");
+
+    return 0;
+}
+```
 
 Output:
 
-//paste your output here
+
+
+<img width="772" height="275" alt="Screenshot 2026-12-04 191329" src="https://github.com/user-attachments/assets/297a5c7b-0463-4e03-a523-660b2e9b7af1" />
+
+
+
 
 
 Result:
@@ -125,11 +374,47 @@ o	If the element is not found in any node, print a message indicating the elemen
 
 Program:
 
-//type your code here
+```c
+struct Node* deleteElement(struct Node* head, int key)
+{
+    struct Node *temp = head;
+    struct Node *prev = NULL;
+
+    // If the element is the first node
+    if(temp != NULL && temp->data == key)
+    {
+        head = temp->next;
+        free(temp);
+        return head;
+    }
+
+    // Search for the element
+    while(temp != NULL && temp->data != key)
+    {
+        prev = temp;
+        temp = temp->next;
+    }
+
+    // Element not found
+    if(temp == NULL)
+    {
+        printf("Element not found\n");
+        return head;
+    }
+
+    // Delete the node
+    prev->next = temp->next;
+    free(temp);
+
+    return head;
+}
+```
 
 Output:
 
-//paste your output here
+
+
+<img width="405" height="117" alt="Screenshot 2026-12-04 191339" src="https://github.com/user-attachments/assets/0112fefd-7b29-45f1-91a9-637c263920fc" />
 
 
 
