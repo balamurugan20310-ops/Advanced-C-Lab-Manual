@@ -16,7 +16,33 @@ Algorithm:
  
 Program:
 
-//type your code here
+```c
+#include <stdio.h>
+
+int main()
+{
+    int n;
+
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    switch(n)
+    {
+        case 1: printf("one"); break;
+        case 2: printf("two"); break;
+        case 3: printf("three"); break;
+        case 4: printf("four"); break;
+        case 5: printf("five"); break;
+        case 6: printf("six"); break;
+        case 7: printf("seven"); break;
+        case 8: printf("eight"); break;
+        case 9: printf("nine"); break;
+        default: printf("invalid number");
+    }
+
+    return 0;
+}
+```
 
 
 
@@ -24,7 +50,8 @@ Program:
 Output:
 
 
-//paste your output here
+<img width="582" height="115" alt="Screenshot 2026-12-04 184810" src="https://github.com/user-attachments/assets/43f03c2a-53be-4178-a7e4-ac3573c1b1e4" />
+
 
 
 
@@ -46,8 +73,37 @@ Algorithm:
 6.	End
  
 Program:
+```c
+#include <stdio.h>
 
-//type your code here
+int main()
+{
+    int n, i, digit;
+    int freq[4] = {0, 0, 0, 0};
+
+    for(i = 0; i < 10; i++)
+    {
+        scanf("%d", &n);
+
+        while(n > 0)
+        {
+            digit = n % 10;
+
+            if(digit >= 0 && digit <= 3)
+                freq[digit]++;
+
+            n = n / 10;
+        }
+    }
+
+    for(i = 0; i < 4; i++)
+    {
+        printf("%d ", freq[i]);
+    }
+
+    return 0;
+}
+```
 
 
 
@@ -55,7 +111,8 @@ Program:
 Output:
 
 
-//paste your output here
+<img width="945" height="227" alt="Screenshot 2026-12-04 184822" src="https://github.com/user-attachments/assets/e3c1466f-9225-42fb-832e-7c913a92c36c" />
+
 
 
 
@@ -83,8 +140,49 @@ Free the memory allocated for each string in s Free the memory allocated for s
 7.	End
  
 Program:
+```c
+#include <stdio.h>
+#include <string.h>
 
-//type your code here
+void swap(char *a, char *b)
+{
+    char temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+void permute(char str[], int left, int right)
+{
+    int i;
+
+    if(left == right)
+    {
+        printf("%s\n", str);
+        return;
+    }
+
+    for(i = left; i <= right; i++)
+    {
+        swap(&str[left], &str[i]);
+        permute(str, left + 1, right);
+        swap(&str[left], &str[i]);
+    }
+}
+
+int main()
+{
+    char str[20];
+
+    printf("Enter a string: ");
+    scanf("%s", str);
+
+    permute(str, 0, strlen(str) - 1);
+
+    return 0;
+}
+
+
+```
 
 
 
@@ -92,7 +190,8 @@ Program:
 Output:
 
 
-//paste your output here
+<img width="907" height="253" alt="Screenshot 2026-12-04 184834" src="https://github.com/user-attachments/assets/9b208906-9969-40f6-a598-08e3539b7730" />
+
 
 
 
@@ -117,7 +216,42 @@ Algorithm:
  
 Program:
 
-//type your code here
+```c
+#include <stdio.h>
+
+int main()
+{
+    int n, i, j, min, len;
+
+    printf("Enter the value of n: ");
+    scanf("%d", &n);
+
+    len = n * 2 - 1;
+
+    for(i = 0; i < len; i++)
+    {
+        for(j = 0; j < len; j++)
+        {
+            min = i;
+
+            if(j < min)
+                min = j;
+
+            if(len - 1 - i < min)
+                min = len - 1 - i;
+
+            if(len - 1 - j < min)
+                min = len - 1 - j;
+
+            printf("%d ", n - min);
+        }
+
+        printf("\n");
+    }
+
+    return 0;
+}
+```
 
 
 
@@ -125,7 +259,8 @@ Program:
 Output:
 
 
-//paste your output here
+<img width="955" height="337" alt="Screenshot 2026-12-04 184847" src="https://github.com/user-attachments/assets/5b2181e8-8884-43a5-810f-315ae587bbd3" />
+
 
 
 
@@ -156,7 +291,30 @@ o	Call the square() function and display the result.
 
 Program:
 
-//type your code here
+```c
+#include <stdio.h>
+
+int square()
+{
+    int n;
+
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    return n * n;
+}
+
+int main()
+{
+    int result;
+
+    result = square();
+
+    printf("Square = %d", result);
+
+    return 0;
+}
+```
 
 
 
@@ -164,7 +322,8 @@ Program:
 Output:
 
 
-//paste your output here
+<img width="738" height="120" alt="Screenshot 2026-12-04 184853" src="https://github.com/user-attachments/assets/c206a8bc-0b09-4d08-8cbf-69078d1d08cf" />
+
 
 
 
